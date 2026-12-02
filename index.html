@@ -3,111 +3,166 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE HUNGER GAMES | Panem Simulator</title>
+<meta name="theme-color" content="#171713">
+<title>Panem Archives — Hunger Games Simulator</title>
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Oswald:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="game.js" defer></script>
 </head>
 
 <body>
-<div class="page">
+<div class="app">
 
 <header class="topbar">
-<div class="brand">PANEM <span>✦</span> ARCHIVES</div>
-<div class="top-status">CAPITOL BROADCAST NETWORK</div>
+<a href="#" class="logo" id="homeButton">PANEM <span>✦</span> ARCHIVES</a>
+<div class="top-right">
+<span class="live-dot"></span>
+<span>CAPITOL BROADCAST NETWORK</span>
+</div>
 </header>
 
 <main>
-<section id="intro" class="screen active">
+
+<!-- HOME -->
+<section class="screen active" id="home">
 <div class="hero">
-<p class="eyebrow">THE CAPITOL PRESENTS</p>
-<h1>THE HUNGER<br><span>GAMES.</span></h1>
-<p class="hero-sub">One arena. Twenty-four tributes. An unpredictable story.</p>
-<button class="primary-btn" onclick="showScreen('era')">ENTER THE GAMES →</button>
-<p class="small-note">MAY THE ODDS BE EVER IN YOUR FAVOR.</p>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<p class="eyebrow">THE CAPITOL INVITES YOU</p>
+<h1>THE HUNGER<br><span>GAMES</span></h1>
+<p class="hero-sub">Twenty-four tributes. One arena. A story nobody can predict.</p>
+<button class="btn btn-gold" id="enterButton">ENTER THE GAMES <span>→</span></button>
+<p class="hero-foot">MAY THE ODDS BE EVER IN YOUR FAVOR.</p>
 </div>
-<div class="intro-bottom">
-<span>OFFICIAL PANEM SIMULATION</span>
-<span>EST. IN THE CAPITOL</span>
+</div>
+
+<div class="home-bottom">
+<div>
+<span class="eyebrow">THREE ERAS</span>
+<h3>ONE PANEM.</h3>
+</div>
+<div class="home-era-list">
+<span>THE 10TH GAMES</span>
+<span>THE 50TH GAMES</span>
+<span>THE 74TH GAMES</span>
+</div>
 </div>
 </section>
 
-<section id="era" class="screen">
-<div class="section-heading">
-<p class="eyebrow">01 — SELECT YOUR TIMELINE</p>
-<h2>WHICH GAMES?</h2>
-<p>Choose the Hunger Games you want to compete in.</p>
+<!-- ERA SELECTION -->
+<section class="screen" id="eras">
+<div class="page-heading">
+<p class="eyebrow">01 / HISTORICAL RECORDS</p>
+<h2>CHOOSE YOUR GAMES.</h2>
+<p>Every era has its own arena, history, and rules.</p>
 </div>
 
 <div class="era-grid">
-<article class="era-card" onclick="selectEra('katniss',this)">
-<div class="era-number">74TH HUNGER GAMES</div>
-<div class="era-art katniss-art">74</div>
-<h3>THE GIRL ON FIRE</h3>
-<p>Katniss Everdeen's Games. The beginning of a revolution. An arena of forests, lakes, and hidden dangers.</p>
-<span class="era-tag">STANDARD GAMES</span>
-</article>
+<button class="era-card" data-era="lucy">
+<div class="era-image lucy">
+<span>10</span>
+<small>THE EARLY GAMES</small>
+</div>
+<div class="era-copy">
+<span class="eyebrow">10TH HUNGER GAMES</span>
+<h3>THE FIRST SPECTACLE</h3>
+<p>Return to the early days of the Games. The Capitol is still experimenting with its televised spectacle.</p>
+<div class="era-meta">24 TRIBUTES · CAPITOL ARENA</div>
+</div>
+</button>
 
-<article class="era-card" onclick="selectEra('haymitch',this)">
-<div class="era-number">50TH HUNGER GAMES</div>
-<div class="era-art haymitch-art">50</div>
-<h3>SECOND QUARTER QUELL</h3>
-<p>Haymitch Abernathy's Games. Twice the number of tributes. A brutal Capitol spectacle in a beautiful arena.</p>
-<span class="era-tag">48 TRIBUTES</span>
-</article>
+<button class="era-card" data-era="haymitch">
+<div class="era-image haymitch">
+<span>50</span>
+<small>SECOND QUARTER QUELL</small>
+</div>
+<div class="era-copy">
+<span class="eyebrow">50TH HUNGER GAMES</span>
+<h3>DOUBLE THE TRIBUTES</h3>
+<p>Forty-eight tributes enter an unusually beautiful but dangerous arena. Every alliance matters.</p>
+<div class="era-meta">48 TRIBUTES · QUARTER QUELL</div>
+</div>
+</button>
 
-<article class="era-card" onclick="selectEra('lucy',this)">
-<div class="era-number">10TH HUNGER GAMES</div>
-<div class="era-art lucy-art">10</div>
-<h3>THE EARLY GAMES</h3>
-<p>Lucy Gray Baird's Games. A different Capitol, a different arena, and a very different kind of spectacle.</p>
-<span class="era-tag">EARLY PANEM</span>
-</article>
+<button class="era-card" data-era="katniss">
+<div class="era-image katniss">
+<span>74</span>
+<small>THE GIRL ON FIRE</small>
+</div>
+<div class="era-copy">
+<span class="eyebrow">74TH HUNGER GAMES</span>
+<h3>THE BEGINNING OF CHANGE</h3>
+<p>A forest arena, the famous Cornucopia, and a Capitol audience waiting for a story.</p>
+<div class="era-meta">24 TRIBUTES · FOREST ARENA</div>
+</div>
+</button>
 </div>
 
-<button class="primary-btn" onclick="continueToCreator()">CONTINUE →</button>
+<button class="btn btn-outline" id="districtDirectory">EXPLORE THE DISTRICTS →</button>
 </section>
 
-<section id="creator" class="screen">
-<div class="section-heading">
-<p class="eyebrow">02 — TRIBUTE REGISTRATION</p>
-<h2>CREATE YOUR TRIBUTE.</h2>
-<p>Your story begins before you enter the arena.</p>
+<!-- CHARACTER CREATOR -->
+<section class="screen" id="creator">
+<div class="page-heading">
+<p class="eyebrow">02 / TRIBUTE REGISTRATION</p>
+<h2>WHO ARE YOU?</h2>
+<p>Every tribute has a story. Start writing yours.</p>
 </div>
 
-<div class="creator-layout">
-<div class="preview-panel">
-<div class="preview-label">OFFICIAL TRIBUTE PORTRAIT</div>
-<div id="avatar" class="avatar">
-<div class="avatar-hair" id="avatarHair"></div>
-<div class="avatar-head" id="avatarHead">
-<div class="avatar-eyes"><i></i><i></i></div>
-<div class="avatar-mouth"></div>
-</div>
-<div class="avatar-neck"></div>
-<div class="avatar-body"></div>
-<div class="avatar-arm left"></div>
-<div class="avatar-arm right"></div>
-<div class="avatar-leg left"></div>
-<div class="avatar-leg right"></div>
-</div>
-<div class="preview-name" id="previewName">YOUR TRIBUTE</div>
-<div class="preview-district" id="previewDistrict">DISTRICT 12</div>
-<div class="preview-caption">LIVE TRIBUTE PREVIEW</div>
+<div class="creator-grid">
+
+<div class="character-panel">
+<div class="panel-top">
+<span>OFFICIAL TRIBUTE PORTRAIT</span>
+<span class="record-dot">● LIVE PREVIEW</span>
 </div>
 
-<div class="creator-form">
-<label>TRIBUTE NAME</label>
-<input id="tributeName" type="text" maxlength="24" placeholder="Enter your name" value="Unknown Tribute">
+<div class="character-stage">
+<div class="stick-person" id="stickPerson">
+<div class="hair-back"></div>
+<div class="head">
+<div class="hair-front"></div>
+<div class="eyes"><i></i><i></i></div>
+<div class="mouth"></div>
+</div>
+<div class="neck"></div>
+<div class="torso"></div>
+<div class="arm arm-left"></div>
+<div class="arm arm-right"></div>
+<div class="hand hand-left"></div>
+<div class="hand hand-right"></div>
+<div class="leg leg-left"></div>
+<div class="leg leg-right"></div>
+<div class="shoe shoe-left"></div>
+<div class="shoe shoe-right"></div>
+</div>
+</div>
 
-<label>PRONOUNS</label>
+<div class="character-name" id="previewName">UNKNOWN TRIBUTE</div>
+<div class="character-district" id="previewDistrict">DISTRICT 12</div>
+
+<div class="character-stats">
+<div><span>SKILL</span><strong id="previewSkill">UNKNOWN</strong></div>
+<div><span>REPUTATION</span><strong id="previewRep">UNDECIDED</strong></div>
+</div>
+</div>
+
+<div class="form-panel">
+<div class="form-section">
+<h3>01. IDENTITY</h3>
+
+<label for="name">TRIBUTE NAME</label>
+<input id="name" maxlength="24" placeholder="Enter tribute name">
+
+<label for="pronouns">PRONOUNS</label>
 <select id="pronouns">
-<option>They / Them</option>
 <option>She / Her</option>
 <option>He / Him</option>
+<option>They / Them</option>
 </select>
 
-<label>DISTRICT</label>
-<select id="district" onchange="updateDistrict()">
+<label for="district">DISTRICT</label>
+<select id="district">
 <option value="1">District 1 — Luxury</option>
 <option value="2">District 2 — Masonry & Defense</option>
 <option value="3">District 3 — Technology</option>
@@ -122,142 +177,165 @@
 <option value="12" selected>District 12 — Mining</option>
 </select>
 
-<div id="districtInfo" class="district-info"></div>
-
-<div class="form-row">
-<div>
-<label>SKIN TONE</label>
-<select id="skin" onchange="updateAvatar()">
-<option value="#f5d4bd">Fair</option>
-<option value="#e8b995">Light</option>
-<option value="#ca916c">Medium</option>
-<option value="#a96849">Tan</option>
-<option value="#784a35">Brown</option>
-<option value="#482c25">Deep</option>
-</select>
-</div>
-<div>
-<label>HAIR COLOR</label>
-<select id="hairColor" onchange="updateAvatar()">
-<option value="#4a3027">Brown</option>
-<option value="#1b1717">Black</option>
-<option value="#b87b36">Blonde</option>
-<option value="#a54d30">Auburn</option>
-<option value="#d5c5a0">Platinum</option>
-<option value="#8b7766">Ash brown</option>
-<option value="#a33d49">Red</option>
-<option value="#7777a5">Fantasy blue</option>
-</select>
-</div>
+<div class="district-description" id="districtDescription"></div>
 </div>
 
-<label>HAIRSTYLE</label>
-<select id="hairstyle" onchange="updateAvatar()">
+<div class="form-section">
+<h3>02. APPEARANCE</h3>
+
+<label for="skin">SKIN TONE</label>
+<div class="color-options" id="skinOptions">
+<button type="button" class="swatch selected" data-type="skin" data-value="#f5d8c4" style="--swatch:#f5d8c4" aria-label="Fair skin"></button>
+<button type="button" class="swatch" data-type="skin" data-value="#e7b994" style="--swatch:#e7b994" aria-label="Light skin"></button>
+<button type="button" class="swatch" data-type="skin" data-value="#c98f6b" style="--swatch:#c98f6b" aria-label="Medium skin"></button>
+<button type="button" class="swatch" data-type="skin" data-value="#a96b4c" style="--swatch:#a96b4c" aria-label="Tan skin"></button>
+<button type="button" class="swatch" data-type="skin" data-value="#774a36" style="--swatch:#774a36" aria-label="Brown skin"></button>
+<button type="button" class="swatch" data-type="skin" data-value="#482b24" style="--swatch:#482b24" aria-label="Deep skin"></button>
+</div>
+
+<label for="hairColor">HAIR COLOR</label>
+<div class="color-options" id="hairOptions">
+<button type="button" class="swatch selected" data-type="hair" data-value="#493026" style="--swatch:#493026" aria-label="Brown hair"></button>
+<button type="button" class="swatch" data-type="hair" data-value="#171413" style="--swatch:#171413" aria-label="Black hair"></button>
+<button type="button" class="swatch" data-type="hair" data-value="#c18b43" style="--swatch:#c18b43" aria-label="Blonde hair"></button>
+<button type="button" class="swatch" data-type="hair" data-value="#9e4c32" style="--swatch:#9e4c32" aria-label="Auburn hair"></button>
+<button type="button" class="swatch" data-type="hair" data-value="#d5c6a3" style="--swatch:#d5c6a3" aria-label="Platinum hair"></button>
+<button type="button" class="swatch" data-type="hair" data-value="#7777a5" style="--swatch:#7777a5" aria-label="Blue hair"></button>
+<button type="button" class="swatch" data-type="hair" data-value="#a33e49" style="--swatch:#a33e49" aria-label="Red hair"></button>
+</div>
+
+<label for="hairstyle">HAIRSTYLE</label>
+<select id="hairstyle">
+<option value="long">Long</option>
 <option value="short">Short</option>
-<option value="long" selected>Long</option>
 <option value="curly">Curly</option>
-<option value="ponytail">Ponytail</option>
-<option value="braid">Braid</option>
-<option value="buzz">Buzz cut</option>
 <option value="bob">Bob</option>
+<option value="braid">Braid</option>
+<option value="ponytail">Ponytail</option>
+<option value="buzz">Buzz cut</option>
 </select>
+</div>
 
-<button class="primary-btn full" onclick="startGame()">REGISTER TRIBUTE →</button>
+<button class="btn btn-gold full" id="registerButton">REGISTER TRIBUTE →</button>
 </div>
 </div>
 </section>
 
-<section id="arena" class="screen">
-<div class="arena-header">
-<div>
-<p class="eyebrow" id="arenaEra">74TH HUNGER GAMES</p>
-<h2>THE ARENA.</h2>
-</div>
-<div class="day-counter">DAY <span id="day">1</span></div>
-</div>
-
-<div class="arena-stats">
-<div><small>TRIBUTES REMAINING</small><strong id="remaining">24</strong></div>
-<div><small>YOUR CONDITION</small><strong id="condition">STABLE</strong></div>
-<div><small>SUPPLIES</small><strong id="supplies">0</strong></div>
-</div>
-
-<div class="arena-main">
-<div class="arena-visual">
-<div class="arena-sky">
-<span id="arenaEmoji">🌲</span>
-<span class="arena-weather" id="weather">CLEAR SKIES</span>
-</div>
-<div class="arena-ground">
-<div class="arena-character" id="arenaCharacter">
-<div class="arena-mini-hair"></div>
-<div class="arena-mini-head"></div>
-<div class="arena-mini-body"></div>
-<div class="arena-mini-legs"></div>
-</div>
-<div class="arena-ground-text" id="arenaLocation">THE FOREST</div>
-</div>
-</div>
-
-<div class="tribute-profile">
-<div class="profile-avatar" id="profileAvatar"></div>
-<div>
-<h3 id="profileName">YOUR TRIBUTE</h3>
-<p id="profileDistrict">DISTRICT 12</p>
-<p id="profilePronouns"></p>
-</div>
-</div>
-
-<div class="event-panel">
-<p class="eyebrow">CAPITOL BROADCAST — LIVE</p>
-<div id="eventTitle" class="event-title">THE GAMES HAVE BEGUN.</div>
-<p id="eventDescription">The arena awaits.</p>
-<div id="eventChoices" class="event-choices"></div>
-<button id="nextEvent" class="primary-btn full" onclick="nextTurn()">CONTINUE SIMULATION →</button>
-</div>
-
-<div class="arena-side">
-<div class="side-panel">
-<h3>YOUR ALLIANCES</h3>
-<div id="alliances">No alliances yet.</div>
-</div>
-<div class="side-panel">
-<h3>TRIBUTE COUNT</h3>
-<div id="tributeCount">24 remain in the arena.</div>
-</div>
-</div>
-</div>
-
-<div class="history-panel">
-<h3>THE GAME RECORD</h3>
-<div id="history">
-<p>The cameras are rolling.</p>
-</div>
-</div>
-
-<div id="ending" class="ending-panel hidden">
-<p class="eyebrow">OFFICIAL CAPITOL RESULTS</p>
-<h2 id="endingTitle">THE GAMES ARE OVER.</h2>
-<p id="endingText"></p>
-<button class="primary-btn" onclick="location.reload()">PLAY AGAIN ↻</button>
-</div>
-</section>
-
-<section id="districts" class="screen">
-<div class="section-heading">
-<p class="eyebrow">PANEM — OFFICIAL RECORDS</p>
+<!-- DISTRICT DIRECTORY -->
+<section class="screen" id="districts">
+<div class="page-heading">
+<p class="eyebrow">PANEM / OFFICIAL RECORDS</p>
 <h2>THE TWELVE DISTRICTS.</h2>
-<p>Explore the districts before choosing your tribute's home.</p>
+<p>Learn about the people and industries of Panem.</p>
 </div>
 <div class="district-grid" id="districtGrid"></div>
-<button class="secondary-btn" onclick="showScreen('era')">BACK TO THE GAMES</button>
+<button class="btn btn-outline" id="backToEras">BACK TO GAME SELECTION</button>
 </section>
+
+<!-- ARENA -->
+<section class="screen" id="arena">
+
+<div class="game-top">
+<div>
+<p class="eyebrow" id="gameEra">74TH HUNGER GAMES</p>
+<h2>THE ARENA.</h2>
+</div>
+<div class="day-display">
+<span>DAY</span>
+<strong id="dayNumber">01</strong>
+</div>
+</div>
+
+<div class="stat-bar">
+<div><span>TRIBUTES REMAINING</span><strong id="remaining">24</strong></div>
+<div><span>YOUR CONDITION</span><strong id="condition">STABLE</strong></div>
+<div><span>SUPPLIES</span><strong id="supplies">0</strong></div>
+<div><span>SPONSOR FAVOR</span><strong id="favor">0</strong></div>
+</div>
+
+<div class="game-layout">
+
+<div class="arena-card">
+<div class="arena-art" id="arenaArt">
+<div class="arena-weather" id="weather">CLEAR SKIES</div>
+<div class="arena-symbol" id="arenaSymbol">🌲</div>
+<div class="arena-location" id="location">THE FOREST</div>
+<div class="arena-day-label">LIVE FROM THE ARENA</div>
+</div>
+<div class="arena-caption">
+<span id="arenaName">FOREST ARENA</span>
+<span class="live-dot"></span>
+</div>
+</div>
+
+<div class="player-card">
+<div class="player-avatar" id="playerAvatar">
+<div class="player-avatar-head"></div>
+<div class="player-avatar-body"></div>
+</div>
+<div>
+<span class="eyebrow">YOUR TRIBUTE</span>
+<h3 id="playerName">UNKNOWN</h3>
+<p id="playerDistrict">DISTRICT 12</p>
+<p class="player-status" id="playerStatus">ACTIVE</p>
+</div>
+</div>
+
+<div class="story-card">
+<div class="story-top">
+<span class="eyebrow">✦ CAPITOL BROADCAST</span>
+<span class="broadcast-live">LIVE</span>
+</div>
+<h3 id="eventTitle">THE GAMES BEGIN.</h3>
+<p id="eventText">The cameras are rolling.</p>
+<div id="eventChoices" class="choices"></div>
+<button id="continueButton" class="btn btn-gold full hidden">CONTINUE →</button>
+</div>
+
+<div class="roster-card">
+<div class="roster-heading">
+<h3>TRIBUTE ROSTER</h3>
+<span id="rosterCount">24 ACTIVE</span>
+</div>
+<div id="roster" class="roster-list"></div>
+</div>
+</div>
+
+<div class="lower-grid">
+<div class="feed-card">
+<div class="feed-heading">
+<h3>THE GAME RECORD</h3>
+<span>CHRONOLOGICAL</span>
+</div>
+<div id="eventFeed"></div>
+</div>
+
+<div class="relationship-card">
+<h3>YOUR RELATIONSHIPS</h3>
+<div id="relationships">Nobody has approached you yet.</div>
+<div class="inventory">
+<h3>YOUR INVENTORY</h3>
+<p id="inventory">Your pockets are empty.</p>
+</div>
+</div>
+</div>
+
+<div class="game-over hidden" id="gameOver">
+<p class="eyebrow">OFFICIAL CAPITOL RESULTS</p>
+<h2 id="endingTitle">VICTOR OF PANEM.</h2>
+<p id="endingText"></p>
+<div class="ending-stats" id="endingStats"></div>
+<button class="btn btn-gold" id="playAgain">PLAY ANOTHER GAME ↻</button>
+</div>
+</section>
+
 </main>
 
 <footer>
-A FAN-MADE HUNGER GAMES SIMULATOR · NOT AFFILIATED WITH THE FRANCHISE
+PANEM ARCHIVES · FAN-MADE SIMULATOR · NOT AFFILIATED WITH THE HUNGER GAMES
 </footer>
+
 </div>
-<script src="game.js"></script>
 </body>
 </html>
+
